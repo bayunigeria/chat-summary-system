@@ -1,0 +1,37 @@
+# Dependencies
+vendor/
+composer.lock
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+logs/
+
+# Temporary files
+tmp/
+temp/
+*.tmp
+
+# Data directories (if using standalone mode)
+chat-exports/
+chat-summaries/
+
+# Configuration (use bootstrap.php instead)
+.env
+.env.local
+config-local.php
+
+# Backup files
+*.bak
+*.backup
+*.orig

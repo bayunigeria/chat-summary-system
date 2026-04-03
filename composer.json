@@ -1,0 +1,32 @@
+{
+  "name": "proposal/chat-summary-system",
+  "description": "Semi-automatic chat export summarizer using AI - compliance-friendly workflow without bot membership",
+  "version": "1.0.0",
+  "type": "project",
+  "license": "MIT",
+  "authors": [
+    {
+      "name": "Proposal Team",
+      "email": "proposal@example.com"
+    }
+  ],
+  "require": {
+    "php": ">=7.4",
+    "ext-json": "*",
+    "ext-curl": "*"
+  },
+  "require-dev": {
+    "phpstan/phpstan": "^1.10"
+  },
+  "autoload": {
+    "psr-4": {
+      "ChatSummary\\": "src/"
+    }
+  },
+  "scripts": {
+    "lint": "php -l src/ChatSummaryService.php bin/cli-summarizer.php bin/maintenance.php web/index.php",
+    "summarize:single": "php bin/cli-summarizer.php",
+    "summarize:batch": "bash bin/batch-runner.sh",
+    "maintain": "php bin/maintenance.php"
+  }
+}

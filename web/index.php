@@ -1,21 +1,12 @@
 <?php
-// Web interface for Chat Summary upload + instant summarization
-// Can run integrated with /var/www OR standalone
+require_once __DIR__ . '/config.php';
+requireLogin();
 
-// Try to load integrated config if available
-$integratedConfig = dirname(__DIR__, 2) . '/var/www/config.php';
-if (file_exists($integratedConfig)) {
-    require_once $integratedConfig;
-    if (function_exists('requireLogin')) {
-        requireLogin();
-    }
-}
+require_once __DIR__ . '/config-telegram-bot.php';
+require_once __DIR__ . '/classes/TradingAI.php';
+require_once __DIR__ . '/classes/ChatSummaryService.php';
 
-$projectRoot = dirname(__DIR__);
-$config = require $projectRoot . '/bootstrap.php';
-
-// Data directories - use /var/www if integrated, otherwise use project-local dirs
-$base = $config['appRoot'] ?: $projectRoot;
+$base = __DIR__;
 $uploadDir = $base . '/chat-exports/uploads-web';
 $summaryDir = $base . '/chat-summaries';
 

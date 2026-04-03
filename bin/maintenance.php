@@ -1,19 +1,10 @@
 <?php
-/**
- * Maintenance script: enforce retention policies
- * - 7 days for processed/failed/summaries
- * - 30 days for uploaded files
- * 
- * Usage:
- * php bin/maintenance.php
- * 
- * Run via cron: 10 8,20 * * * cd /home/proposal/projects/chat-summary && php bin/maintenance.php
- */
 
-$projectRoot = dirname(__DIR__);
-$config = require $projectRoot . '/bootstrap.php';
+require_once __DIR__ . '/config-telegram-bot.php';
+require_once __DIR__ . '/classes/TradingAI.php';
+require_once __DIR__ . '/classes/ChatSummaryService.php';
 
-$base = $config['appRoot'] ?: $projectRoot;
+$base = __DIR__;
 
 $ai = new TradingAI(OPENAI_API_KEY, OPENAI_MODEL, OPENAI_BASE_URL);
 $service = new ChatSummaryService($ai);

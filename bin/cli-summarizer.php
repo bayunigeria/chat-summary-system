@@ -8,14 +8,13 @@
  * 3) Script sends concise summary prompt to AI.
  *
  * Usage:
- * php bin/cli-summarizer.php --input=/path/chat.txt
- * php bin/cli-summarizer.php --input=/path/chat.json --max-messages=250 --output-dir=/path/summaries
- * 
- * From /var/www integration:
- * php /home/proposal/projects/chat-summary/bin/cli-summarizer.php --input=/path/chat.txt
+ * php summarize-chat-export.php --input=/path/chat.txt
+ * php summarize-chat-export.php --input=/path/chat.json --max-messages=250 --output=/var/www/logs/summary.md
  */
 
-require_once __DIR__ . '/../bootstrap.php';
+require_once __DIR__ . '/config-telegram-bot.php';
+require_once __DIR__ . '/classes/TradingAI.php';
+require_once __DIR__ . '/classes/ChatSummaryService.php';
 
 function parseArg($name, $default = null)
 {

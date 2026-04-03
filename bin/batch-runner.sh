@@ -1,28 +1,13 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-# Batch processor for chat exports
-# Processes all .txt/.json files from inbox folder and generates summaries
-#
-# Usage:
-# bash bin/batch-runner.sh                                     # Uses /var/www (integrated mode)
-# bash bin/batch-runner.sh --base-dir=/path/to/data            # Custom base directory
-# bash bin/batch-runner.sh --dry-run                           # Preview without processing
-
-# Detect base directory
-BASE_DIR="${1:-/var/www}"  # Default to /var/www, or use first arg
-if [ "${1:-}" = "--base-dir="* ]; then
-  BASE_DIR="${1#*=}"
-fi
-
+BASE_DIR="/var/www"
 INBOX_DIR="${BASE_DIR}/chat-exports/inbox"
 PROCESSED_DIR="${BASE_DIR}/chat-exports/processed"
 FAILED_DIR="${BASE_DIR}/chat-exports/failed"
 OUT_DIR="${BASE_DIR}/chat-summaries"
-
-SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-SCRIPT_PATH="${SCRIPT_DIR}/bin/cli-summarizer.php"
-MAINTENANCE_SCRIPT="${SCRIPT_DIR}/bin/maintenance.php"
+SCRIPT_PATH="${BASE_DIR}/summarize-chat-export.php"
+MAINTENANCE_SCRIPT="${BASE_DIR}/chat-summary-maintenance.php"
 
 LANGUAGE="Bahasa Indonesia"
 MAX_MESSAGES="300"
@@ -34,11 +19,10 @@ for arg in "$@"; do
     --language=*) LANGUAGE="${arg#*=}" ;;
     --max-messages=*) MAX_MESSAGES="${arg#*=}" ;;
     --name-template=*) NAME_TEMPLATE="${arg#*=}" ;;
-    --base-dir=*) BASE_DIR="${arg#*=}"; INBOX_DIR="${BASE_DIR}/chat-exports/inbox"; PROCESSED_DIR="${BASE_DIR}/chat-exports/processed"; FAILED_DIR="${BASE_DIR}/chat-exports/failed"; OUT_DIR="${BASE_DIR}/chat-summaries" ;;
     --dry-run) DRY_RUN="1" ;;
     *)
       echo "Unknown argument: $arg" >&2
-      echo "Usage: $0 [--base-dir=/var/www] [--language=Bahasa Indonesia] [--max-messages=300] [--name-template={date}-{stem}-summary] [--dry-run]" >&2
+      echo "Usage: $0 [--language=Bahasa Indonesia] [--max-messages=300] [--name-template={date}-{stem}-summary] [--dry-run]" >&2
       exit 1
       ;;
   esac

@@ -1,7 +1,5 @@
 <?php
-require_once __DIR__ . '/config.php';
-requireLogin();
-
+// Standalone chat summary page (public access, no Proposal login required).
 require_once __DIR__ . '/config-telegram-bot.php';
 require_once __DIR__ . '/classes/TradingAI.php';
 require_once __DIR__ . '/classes/ChatSummaryService.php';
